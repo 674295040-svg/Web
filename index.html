@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คลังความรู้ Web Application ยุคใหม่</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sarabun', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                        },
+                        secondary: {
+                            50: '#f0fdf4',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                        },
+                        dark: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- CSS Custom Styles -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Sarabun', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent; 
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 9999px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Glassmorphism utility */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .dark .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+        }
+
+        /* Keyframes for Simulation */
+        @keyframes travelRight {
+            0% { left: 10%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { left: 90%; opacity: 0; }
+        }
+        @keyframes travelLeft {
+            0% { right: 10%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { right: 90%; opacity: 0; }
+        }
+        .packet-right {
+            animation: travelRight 1.5s linear infinite;
+        }
+        .packet-left {
+            animation: travelLeft 1.5s linear infinite;
+        }
+    </style>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-dark-950 dark:text-slate-200 antialiased selection:bg-primary-500 selection:text-white">
+
+    <!-- Navigation Bar -->
+    <nav class="bg-white/80 dark:bg-dark-900/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#home" class="flex items-center gap-2.5 text-primary-600 dark:text-primary-500 font-extrabold text-2xl tracking-tight hover:opacity-90 transition-opacity">
+                        <div class="bg-primary-500 text-white p-1.5 rounded-lg shadow-md shadow-primary-500/20">
+                            <i class="fa-solid fa-laptop-code text-lg leading-none"></i>
+                        </div>
+                        <span class="text-slate-900 dark:text-white font-extrabold">Web Application</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-1 lg:space-x-4">
+                    <a href="#home" class="px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-500 transition-colors font-medium rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">หน้าแรก</a>
+                    <a href="#what-is" class="px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-500 transition-colors font-medium rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">คืออะไร?</a>
+                    <a href="#simulation" class="px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-500 transition-colors font-medium rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">การทำงาน</a>
+                    <a href="#types" class="px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-500 transition-colors font-medium rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">ประเภท</a>
+                    <a href="#tech-stack" class="px-3 py-2 text-slate-600 dark:text-slate-300 hover:text-primary-600 dark:hover:text-primary-500 transition-colors font-medium rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">เทคโนโลยี</a>
+                    
+                    <!-- Contact Developer Button (Desktop) -->
+                    <button onclick="openContactModal()" class="ml-2 px-4 py-2 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg shadow-sm shadow-primary-500/10 transition-all flex items-center gap-1.5 hover:-translate-y-0.5">
+                        <i class="fa-solid fa-envelope text-sm"></i>
+                        <span>ติดต่อผู้ทำ</span>
+                    </button>
+
+                    <!-- Dark Mode Toggle Desktop -->
+                    <button id="theme-toggle" class="p-2 ml-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon dark:hidden text-lg"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-lg"></i>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu and Mode Toggle Container -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <!-- Dark Mode Toggle Mobile -->
+                    <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition-colors" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon dark:hidden text-lg"></i>
+                        <i class="fa-solid fa-sun hidden dark:block text-lg"></i>
+                    </button>
+
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" class="p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-dark-900 border-t border-slate-100 dark:border-slate-800 absolute w-full shadow-lg left-0">
+            <div class="px-4 pt-3 pb-4 space-y-1">
+                <a href="#home" class="block px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium mobile-link">หน้าแรก</a>
+                <a href="#what-is" class="block px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium mobile-link">คืออะไร?</a>
+                <a href="#simulation" class="block px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium mobile-link">การทำงาน</a>
+                <a href="#types" class="block px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium mobile-link">ประเภท</a>
+                <a href="#tech-stack" class="block px-3 py-2.5 text-slate-600 dark:text-slate-300 hover:text-primary-600 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg font-medium mobile-link">เทคโนโลยี</a>
+                
+                <!-- Contact Developer Button (Mobile) -->
+                <button onclick="openContactModal()" class="w-full text-left block px-3 py-2.5 bg-primary-50 dark:bg-primary-950/30 text-primary-600 dark:text-primary-400 rounded-lg font-medium hover:bg-primary-100 transition-colors">
+                    <i class="fa-solid fa-envelope mr-1.5"></i> ติดต่อผู้ทำ
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-28 pb-20 md:pt-36 md:pb-32 bg-gradient-to-b from-primary-50/50 via-slate-50 to-white dark:from-dark-900 dark:via-dark-950 dark:to-dark-950 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px] dark:bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)]"></div>
+        <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-primary-500/10 dark:bg-primary-500/5 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center max-w-4xl mx-auto">
+                <span class="inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-primary-100 dark:bg-primary-950/50 text-primary-700 dark:text-primary-400 text-xs font-semibold mb-6 border border-primary-200/50 dark:border-primary-800/30">
+                    <span class="w-1.5 h-1.5 bg-primary-500 rounded-full animate-ping"></span>
+                    พร้อมก้าวสู่ยุค Web 3.0 และอนาคต
+                </span>
+                
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 dark:text-white tracking-tight leading-none mb-6">
+                    เรียนรู้และเข้าใจโลกของ <br class="hidden sm:inline">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-indigo-600 dark:from-primary-400 dark:to-indigo-400">Web Application</span>
+                </h1>
+                
+                <p class="text-base sm:text-lg md:text-xl text-slate-600 dark:text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    เจาะลึกสถาปัตยกรรมเว็บแอปพลิเคชันยุคใหม่ ทำงานอย่างไร มีเทคโนโลยีอะไรอยู่เบื้องหลัง และทำไมมันจึงกลายเป็นหัวใจของธุรกิจยุคดิจิทัล
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- What is Web App Section -->
+    <section id="what-is" class="py-24 bg-white dark:bg-dark-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Left: Beautiful Interactive UI mockup -->
+                <div class="relative">
+                    <div class="absolute -inset-1.5 bg-gradient-to-r from-primary-500 to-indigo-500 rounded-2xl blur opacity-25"></div>
+                    <div class="relative bg-slate-900 rounded-2xl shadow-2xl border border-slate-800 overflow-hidden">
+                        <!-- Browser Bar -->
+                        <div class="flex items-center justify-between px-4 py-3 bg-slate-950 border-b border-slate-800">
+                            <div class="flex space-x-1.5">
+                                <span class="w-3.5 h-3.5 rounded-full bg-red-500/90 inline-block"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-yellow-500/90 inline-block"></span>
+                                <span class="w-3.5 h-3.5 rounded-full bg-green-500/90 inline-block"></span>
+                            </div>
+                            <div class="bg-slate-800/80 rounded-md px-3 py-1 text-xs text-slate-400 w-3/5 text-center flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-lock text-[10px] text-green-500"></i> https://my-webapp.com
+                            </div>
+                            <div class="w-10"></div>
+                        </div>
+                        <!-- Browser Content Preview -->
+                        <div class="p-6 text-slate-300">
+                            <div class="flex items-center gap-3 mb-6">
+                                <div class="w-10 h-10 bg-primary-500/20 rounded-lg flex items-center justify-center text-primary-400">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="h-4 bg-slate-800 rounded w-28"></div>
+                                    <div class="h-2.5 bg-slate-800 rounded w-16"></div>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3 mb-6">
+                                <div class="p-3 bg-slate-800/50 rounded-lg border border-slate-800">
+                                    <div class="h-2 bg-slate-700 rounded w-1/2 mb-2"></div>
+                                    <div class="h-4 bg-slate-600 rounded w-4/5"></div>
+                                </div>
+                                <div class="p-3 bg-slate-800/50 rounded-lg border border-slate-800">
+                                    <div class="h-2 bg-slate-700 rounded w-2/3 mb-2"></div>
+                                    <div class="h-4 bg-slate-600 rounded w-3/4"></div>
+                                </div>
+                                <div class="p-3 bg-slate-800/50 rounded-lg border border-slate-800">
+                                    <div class="h-2 bg-slate-700 rounded w-1/3 mb-2"></div>
+                                    <div class="h-4 bg-slate-600 rounded w-2/3"></div>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="h-2 bg-slate-800 rounded w-full"></div>
+                                <div class="h-2 bg-slate-800 rounded w-11/12"></div>
+                                <div class="h-2 bg-slate-800 rounded w-4/5"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Content -->
+                <div class="space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded-lg text-sm text-primary-600 dark:text-primary-400 font-semibold">
+                        <i class="fa-solid fa-circle-question"></i> บทนำเบื้องต้น
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        Web Application คืออะไร?
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
+                        <strong>Web Application (เว็บแอปพลิเคชัน)</strong> คือ ซอฟต์แวร์หรือแอปพลิเคชันรูปแบบหนึ่งที่ผู้ใช้งานสามารถเปิดใช้งานได้โดยตรงผ่าน <strong>เว็บเบราว์เซอร์</strong> (เช่น Chrome, Safari, หรือ Edge) โดย <strong>ไม่ต้องดาวน์โหลดหรือติดตั้ง</strong> ลงบนเครื่องคอมพิวเตอร์หรือมือถือให้หนักเครื่อง
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
+                        ความลับของมันคือ ตัวแอปพลิเคชันและฐานข้อมูลจะอยู่บน <strong>เซิร์ฟเวอร์คลาวด์</strong> และใช้อินเทอร์เน็ตในการรับส่งข้อมูล ทำให้คุณเข้าใช้งานจากที่ไหน บนอุปกรณ์อะไรก็ได้ที่มีเว็บบราวเซอร์
+                    </p>
+
+                    <!-- Quote/Accent Box -->
+                    <div class="p-5 bg-gradient-to-r from-primary-50 to-indigo-50 dark:from-slate-800/40 dark:to-slate-800/20 rounded-xl border-l-4 border-primary-500">
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-1">
+                            <i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> ตัวอย่างในชีวิตประจำวัน
+                        </h4>
+                        <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            Gmail, Facebook, YouTube, Netflix, Google Docs หรือแม้แต่หน้าเว็บธนาคารออนไลน์ที่คุณทำธุรกรรมอยู่เป็นประจำ ทั้งหมดนี้ล้วนเป็น Web Application
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Simulation Section -->
+    <section id="simulation" class="py-24 bg-slate-100 dark:bg-dark-950 border-y border-slate-200/50 dark:border-slate-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-secondary-100 dark:bg-secondary-950/40 text-secondary-700 dark:text-secondary-400 text-xs font-semibold mb-3 border border-secondary-200/50">
+                    เรียนรู้จากการโต้ตอบ
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+                    จำลองการทำงานของ Web Application
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    เข้าใจกระบวนการทำงานแบบ <strong class="text-primary-600 dark:text-primary-400">Client-Server Request & Response</strong> โดยทดลองคลิกปุ่มด้านล่างเพื่อส่งข้อมูล
+                </p>
+            </div>
+
+            <div class="bg-white dark:bg-dark-900 p-6 md:p-8 rounded-2xl shadow-xl border border-slate-200/60 dark:border-slate-800">
+                <!-- Simulator Visualizer Area -->
+                <div class="relative bg-slate-50 dark:bg-dark-950 rounded-xl p-8 border border-slate-200 dark:border-slate-800/60 overflow-hidden min-h-[300px] flex flex-col md:flex-row justify-between items-center gap-12 md:gap-4">
+                    
+                    <!-- Network Path background lines -->
+                    <div class="absolute inset-x-0 top-1/2 -translate-y-1/2 h-0.5 bg-dashed border-t-2 border-dashed border-slate-300 dark:border-slate-800 w-full hidden md:block"></div>
+
+                    <!-- 1. Client -->
+                    <div class="z-10 bg-white dark:bg-dark-900 border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-lg text-center w-52 transform transition-all duration-300" id="sim-client">
+                        <div class="w-12 h-12 bg-primary-100 dark:bg-primary-950 text-primary-600 dark:text-primary-400 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm">Client (เบราว์เซอร์ผู้ใช้)</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">ส่ง Request เมื่อคุณกดส่งโพสต์ หรือค้นหาข้อมูล</p>
+                        <span id="client-status" class="inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded-full font-medium text-slate-600 dark:text-slate-400">สแตนด์บาย</span>
+                    </div>
+
+                    <!-- Flow packets (Animated dynamic overlays) -->
+                    <div id="packet-to-server" class="absolute top-1/2 left-1/4 -translate-y-1/2 bg-primary-500 text-white text-[10px] py-1 px-2.5 rounded-full shadow hidden md:flex items-center gap-1 z-20">
+                        <i class="fa-solid fa-paper-plane"></i> Request
+                    </div>
+                    <div id="packet-to-client" class="absolute top-1/2 right-1/4 -translate-y-1/2 bg-emerald-500 text-white text-[10px] py-1 px-2.5 rounded-full shadow hidden md:flex items-center gap-1 z-20">
+                        <i class="fa-solid fa-reply"></i> Response
+                    </div>
+
+                    <!-- 2. Server (Web Server / API) -->
+                    <div class="z-10 bg-white dark:bg-dark-900 border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-lg text-center w-52 transform transition-all duration-300" id="sim-server">
+                        <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm">Web / API Server</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">ประมวลผลตรรกะเบื้องหลังและเชื่อมโยงฐานข้อมูล</p>
+                        <span id="server-status" class="inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded-full font-medium text-slate-600 dark:text-slate-400">ว่างงาน</span>
+                    </div>
+
+                    <!-- 3. Database -->
+                    <div class="z-10 bg-white dark:bg-dark-900 border border-slate-200 dark:border-slate-800 p-5 rounded-xl shadow-lg text-center w-52 transform transition-all duration-300" id="sim-db">
+                        <div class="w-12 h-12 bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 rounded-xl flex items-center justify-center mx-auto mb-3 text-xl">
+                            <i class="fa-solid fa-database"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm">Database (ฐานข้อมูล)</h4>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">เก็บประวัติผู้ใช้ รหัสผ่าน สินค้า และสถิติต่างๆ</p>
+                        <span id="db-status" class="inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded-full font-medium text-slate-600 dark:text-slate-400">สแตนด์บาย</span>
+                    </div>
+                </div>
+
+                <!-- Simulation Control Controls -->
+                <div class="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div class="text-sm text-slate-500 dark:text-slate-400">
+                        <i class="fa-solid fa-circle-info mr-1 text-primary-500"></i> เลือกกระบวนการ และสังเกตการเคลื่อนที่ของข้อมูลด้านบน
+                    </div>
+                    <div class="flex flex-wrap justify-end gap-3 w-full sm:w-auto">
+                        <button onclick="triggerSimulation('get')" id="sim-btn-get" class="flex-1 sm:flex-none bg-primary-600 hover:bg-primary-700 text-white font-medium py-2.5 px-5 rounded-xl transition shadow hover:-translate-y-0.5">
+                            <i class="fa-solid fa-download mr-1.5"></i> ดึงข้อมูล (GET)
+                        </button>
+                        <button onclick="triggerSimulation('post')" id="sim-btn-post" class="flex-1 sm:flex-none bg-secondary-600 hover:bg-secondary-700 text-white font-medium py-2.5 px-5 rounded-xl transition shadow hover:-translate-y-0.5">
+                            <i class="fa-solid fa-upload mr-1.5"></i> บันทึกข้อมูลใหม่ (POST)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Simulation Console -->
+                <div class="mt-6 bg-slate-950 text-slate-300 p-4 rounded-xl font-mono text-xs border border-slate-800 max-h-40 overflow-y-auto" id="console-log">
+                    <p class="text-slate-500">// คอนโซลจำลองสถานะเพื่อแสดงเบื้องหลังการแลกเปลี่ยนข้อมูล</p>
+                    <p class="text-slate-400">[ระบบ] พร้อมทดสอบ โปรดเลือกการดึงหรือบันทึกข้อมูลเพื่อเริ่มต้น...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Types of Web Apps Section -->
+    <section id="types" class="py-24 bg-white dark:bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-indigo-100 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-400 text-xs font-semibold mb-3 border border-indigo-200/50">
+                    การจัดแบ่งหมวดหมู่
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+                    ประเภทของ Web Application ยุคใหม่
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                    ถึงแม้ทั้งหมดจะรันอยู่บนเว็บ แต่ในทางเทคนิคจะมีโครงสร้างทางวิศวกรรมที่ตอบโจทย์ความเหมาะสมในแต่ละงานที่แตกต่างกัน
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Type 1 -->
+                <div class="bg-slate-50 dark:bg-dark-950 p-8 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 hover:border-primary-500/50 dark:hover:border-primary-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-blue-100 dark:bg-blue-950/50 rounded-xl flex items-center justify-center text-blue-600 dark:text-blue-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-regular fa-file-code"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
+                        Static Web Apps
+                        <span class="text-[10px] font-normal px-2 py-0.5 bg-blue-50 dark:bg-blue-950 text-blue-600 rounded-full">ประหยัด</span>
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        เว็บแอปพลิเคชันแบบดั้งเดิม แสดงผลคงที่ ข้อมูลเหมือนเดิมทุกครั้งที่เข้าชม ไม่มีระบบฐานข้อมูลหลัก เหมาะสำหรับ Portfolio หรืองานนำเสนอสินค้าหน้าเดียว
+                    </p>
+                </div>
+
+                <!-- Type 2 -->
+                <div class="bg-slate-50 dark:bg-dark-950 p-8 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 hover:border-green-500/50 dark:hover:border-green-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-green-100 dark:bg-green-950/50 rounded-xl flex items-center justify-center text-green-600 dark:text-green-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-arrows-spin"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
+                        Dynamic Web Apps
+                        <span class="text-[10px] font-normal px-2 py-0.5 bg-green-50 dark:bg-green-950 text-green-600 rounded-full">โต้ตอบได้</span>
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        มีฐานข้อมูลเบื้องหลังเพื่อประมวลผลตามปฏิสัมพันธ์ของผู้ใช้และอัปเดตข้อมูลอัตโนมัติแบบเรียลไทม์ เช่น เว็บบอร์ด, บล็อกข่าวสาร หรือระบบประเมินผลออนไลน์
+                    </p>
+                </div>
+
+                <!-- Type 3 -->
+                <div class="bg-slate-50 dark:bg-dark-950 p-8 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 hover:border-purple-500/50 dark:hover:border-purple-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-purple-100 dark:bg-purple-950/50 rounded-xl flex items-center justify-center text-purple-600 dark:text-purple-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
+                        E-commerce Apps
+                        <span class="text-[10px] font-normal px-2 py-0.5 bg-purple-50 dark:bg-purple-950 text-purple-600 rounded-full">ความปลอดภัยสูง</span>
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        เว็บขายของออนไลน์ครบวงจร มีการเชื่อมโยงระบบชำระเงิน ตะกร้าสินค้า คลังสินค้า คูปองส่วนลด มีความท้าทายด้านความปลอดภัยและระบบประมวลผลปริมาณสูง
+                    </p>
+                </div>
+
+                <!-- Type 4 -->
+                <div class="bg-slate-50 dark:bg-dark-950 p-8 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 hover:border-orange-500/50 dark:hover:border-orange-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-orange-100 dark:bg-orange-950/50 rounded-xl flex items-center justify-center text-orange-600 dark:text-orange-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
+                        Single Page Apps (SPA)
+                        <span class="text-[10px] font-normal px-2 py-0.5 bg-orange-50 dark:bg-orange-950 text-orange-600 rounded-full">ลื่นไหลมาก</span>
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        ทำงานลื่นไหลเหมือนแอปพลิเคชันมือถือ เพราะจะไม่ทำการโหลดหน้าใหม่ทุกรอบที่เปลี่ยนเมนู แต่จะสลับเอาข้อมูลที่ดึงแบบเบื้องหลังมาวาดหน้าเว็บใหม่ทันที
+                    </p>
+                </div>
+
+                <!-- Type 5 -->
+                <div class="bg-slate-50 dark:bg-dark-950 p-8 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 hover:border-teal-500/50 dark:hover:border-teal-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-teal-100 dark:bg-teal-950/50 rounded-xl flex items-center justify-center text-teal-600 dark:text-teal-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
+                        Progressive Web Apps (PWA)
+                        <span class="text-[10px] font-normal px-2 py-0.5 bg-teal-50 dark:bg-teal-950 text-teal-600 rounded-full">นวัตกรรม</span>
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        เว็บที่ได้รับการพัฒนาให้สามารถติดตั้งเป็นไอคอนบนหน้าจอมือถือได้ ส่งการแจ้งเตือนพุชได้ และยังสามารถทำงานบางส่วนได้แม้ไม่มีการเชื่อมต่ออินเทอร์เน็ต
+                    </p>
+                </div>
+
+                <!-- Type 6 -->
+                <div class="bg-slate-50 dark:bg-dark-950 p-8 rounded-2xl border border-slate-200/60 dark:border-slate-800/80 hover:border-rose-500/50 dark:hover:border-rose-500/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
+                    <div class="w-12 h-12 bg-rose-100 dark:bg-rose-950/50 rounded-xl flex items-center justify-center text-rose-600 dark:text-rose-400 text-xl mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-building-user"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
+                        Portal Web Apps
+                        <span class="text-[10px] font-normal px-2 py-0.5 bg-rose-50 dark:bg-rose-950 text-rose-600 rounded-full">องค์กร</span>
+                    </h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                        ศูนย์กลางพอร์ทัลรวมระบบย่อยต่างๆ ภายใต้ทางเข้าหลักทางเดียวเพื่อความสะดวกในการจัดการ มักใช้ในสถาบันการศึกษา หรือระบบการทำงานภายในองค์กร
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack Section (Interactive Tabs) -->
+    <section id="tech-stack" class="py-24 bg-slate-50 dark:bg-dark-950 border-t border-slate-200/40 dark:border-slate-800/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-primary-100 dark:bg-primary-950/40 text-primary-700 dark:text-primary-400 text-xs font-semibold mb-3 border border-primary-200/50">
+                    ความรู้เชิงลึก
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+                    เทคโนโลยีที่ใช้สร้าง (Tech Stack)
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    วิศวกรรมการสร้างเว็บถูกแบ่งออกเป็น 3 ฝั่งชัดเจน เลือกคลิกแต่ละสแต็กเพื่อศึกษาเทคโนโลยีที่ใช้งานยอดนิยม
+                </p>
+            </div>
+
+            <!-- Tabs buttons -->
+            <div class="flex justify-center mb-10 p-1 bg-slate-200/80 dark:bg-dark-900 max-w-lg mx-auto rounded-xl">
+                <button onclick="switchTab('frontend')" id="tab-btn-frontend" class="flex-1 py-2.5 px-4 font-semibold text-sm rounded-lg transition-all bg-white dark:bg-slate-800 text-primary-600 dark:text-white shadow">
+                    <i class="fa-solid fa-desktop mr-1"></i> Frontend
+                </button>
+                <button onclick="switchTab('backend')" id="tab-btn-backend" class="flex-1 py-2.5 px-4 font-semibold text-sm rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i class="fa-solid fa-server mr-1"></i> Backend
+                </button>
+                <button onclick="switchTab('database')" id="tab-btn-database" class="flex-1 py-2.5 px-4 font-semibold text-sm rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i class="fa-solid fa-database mr-1"></i> Database
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div class="max-w-4xl mx-auto">
+                <!-- Frontend Tab Content -->
+                <div id="tab-frontend" class="space-y-6 tab-content">
+                    <div class="bg-white dark:bg-dark-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Frontend (ฝั่งหน้าบ้าน / ส่วนหน้าจอ)</h4>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                            คือทุกอย่างที่ปรากฏอยู่บนหน้าจอผู้ใช้ ไม่ว่าจะเป็น เลย์เอาต์ แถบเมนู อักษร ปุ่ม สไลด์โชว์ และแอนิเมชัน ทำหน้าที่โต้ตอบโดยตรงและรับข้อมูลจากผู้ใช้เพื่อนำส่งไปยังระบบต่อไป
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-dark-950 border border-slate-200 dark:border-slate-800/80 hover:shadow transition-shadow">
+                                <div class="text-orange-500 text-3xl mb-3"><i class="fa-brands fa-html5"></i></div>
+                                <h5 class="font-bold text-slate-900 dark:text-white mb-1">HTML5</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">รับหน้าที่เป็นโครงกระดูกของเว็บ จัดสรรส่วนย่อยของเนื้อหา</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-dark-950 border border-slate-200 dark:border-slate-800/80 hover:shadow transition-shadow">
+                                <div class="text-blue-500 text-3xl mb-3"><i class="fa-brands fa-css3-alt"></i></div>
+                                <h5 class="font-bold text-slate-900 dark:text-white mb-1">CSS3 & Tailwind CSS</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">ตกแต่งหน้าตาให้สวยงาม มีสไตล์ สีสันสดใส และควบคุมความยืดหยุ่นบนหน้าจออุปกรณ์</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-dark-950 border border-slate-200 dark:border-slate-800/80 hover:shadow transition-shadow">
+                                <div class="text-yellow-500 text-3xl mb-3"><i class="fa-brands fa-react"></i></div>
+                                <h5 class="font-bold text-slate-900 dark:text-white mb-1">React / Vue / Angular</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">เฟรมเวิร์ก JavaScript ล้ำสมัย ช่วยควบคุม Logic พลวัตให้แอปทำงานว่องไว ไหลลื่น</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Backend Tab Content (Hidden initially) -->
+                <div id="tab-backend" class="space-y-6 tab-content hidden">
+                    <div class="bg-white dark:bg-dark-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Backend (ฝั่งหลังบ้าน / ตรรกะเบื้องหลัง)</h4>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                            เสมือนเป็นสมองและความปลอดภัย ประมวลผลตรรกะทางธุรกิจ การตรวจสอบบัญชีล็อกอิน การคิดเลข สั่งสินค้า จัดเตรียม API และคำนวณงานที่หนักๆ ที่ฝั่งเบราว์เซอร์ทำเองไม่ได้
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-dark-950 border border-slate-200 dark:border-slate-800/80 hover:shadow transition-shadow">
+                                <div class="text-green-600 text-3xl mb-3"><i class="fa-brands fa-node-js"></i></div>
+                                <h5 class="font-bold text-slate-900 dark:text-white mb-1">Node.js (JavaScript)</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">สภาพแวดล้อมรันไทม์ฝั่งหลังบ้านที่เร็วแรง จัดการเว็บบอร์ดหรือแชทเรียลไทม์ได้ฉับไว</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-dark-950 border border-slate-200 dark:border-slate-800/80 hover:shadow transition-shadow">
+                                <div class="text-sky-600 text-3xl mb-3"><i class="fa-brands fa-python"></i></div>
+                                <h5 class="font-bold text-slate-900 dark:text-white mb-1">Python (Django / FastAPI)</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">เหมาะสำหรับการเขียนที่กระชับ การพัฒนาเอพีไอที่ยืดหยุ่น และเชื่อมเข้ากับระบบ AI / Data Science</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-dark-950 border border-slate-200 dark:border-slate-800/80 hover:shadow transition-shadow">
+                                <div class="text-indigo-600 text-3xl mb-3"><i class="fa-brands fa-php"></i></div>
+                                <h5 class="font-bold text-slate-900 dark:text-white mb-1">PHP (Laravel)</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">โครงสร้างยอดฮิต รันง่าย ได้ความปลอดภัย พร้อมเอกสารการใช้งานกว้างขวางระดับโลก</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Database Tab Content (Hidden initially) -->
+                <div id="tab-database" class="space-y-6 tab-content hidden">
+                    <div class="bg-white dark:bg-dark-900 p-8 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Database (คลังจัดเก็บฐานข้อมูล)</h4>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed">
+                            คลังห้องเก็บเอกสารที่จัดเรียงเรียบร้อย โดยจะถูกสอบถามโดยระบบหลังบ้านเพื่ออ้างอิง ตรวจสอบ หรือจัดส่งข้อมูลกลับไปให้ผู้ใช้ (Client) เสมออย่างปลอดภัย
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-dark-950 border border-slate-200 dark:border-slate-800/80 hover:shadow transition-shadow">
+                                <div class="text-blue-600 text-3xl mb-3"><i class="fa-solid fa-table"></i></div>
+                                <h5 class="font-bold text-slate-900 dark:text-white mb-1">SQL (PostgreSQL / MySQL)</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">ฐานข้อมูลเชิงสัมพันธ์ เก็บข้อมูลแบบตารางที่มีระเบียบ แม่นยำและปลอดภัยสูงมาก</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-dark-950 border border-slate-200 dark:border-slate-800/80 hover:shadow transition-shadow">
+                                <div class="text-emerald-500 text-3xl mb-3"><i class="fa-solid fa-leaf"></i></div>
+                                <h5 class="font-bold text-slate-900 dark:text-white mb-1">NoSQL (MongoDB)</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">เก็บข้อมูลยืดหยุ่นในรูปแบบคล้าย JSON เหมาะกับระบบที่ขยายขนาดได้ยืดหยุ่นและต้องการความเร็วสูง</p>
+                            </div>
+                            <div class="p-5 rounded-xl bg-slate-50 dark:bg-dark-950 border border-slate-200 dark:border-slate-800/80 hover:shadow transition-shadow">
+                                <div class="text-red-500 text-3xl mb-3"><i class="fa-solid fa-bolt-lightning"></i></div>
+                                <h5 class="font-bold text-slate-900 dark:text-white mb-1">Redis (Cache Storage)</h5>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">เก็บข้อมูลสถิติหรือความจำสำรองบนแรม เพื่อเร่งสปีดการเข้าอ่านที่ซ้ำกันให้เร็วติดสปีดพายุ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pros and Cons Section -->
+    <section class="py-24 bg-white dark:bg-dark-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="inline-flex items-center gap-1.5 py-1 px-3 rounded-full bg-slate-100 dark:bg-slate-850 text-slate-700 dark:text-slate-300 text-xs font-semibold mb-3 border border-slate-200 dark:border-slate-800">
+                    วิเคราะห์เปรียบเทียบ
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+                    ข้อดีและข้อจำกัดของ Web App
+                </h2>
+                <p class="text-slate-600 dark:text-slate-400">
+                    เปรียบเทียบเพื่อให้เห็นภาพว่าเพราะอะไรธุรกิจจึงเปลี่ยนมาสร้าง Web App มากกว่า Native App ทั่วไป
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Pros Card -->
+                <div class="bg-emerald-50/40 dark:bg-slate-900 p-8 rounded-2xl border border-emerald-500/10 dark:border-emerald-500/20 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 rounded-full blur-xl"></div>
+                    <h3 class="text-xl font-bold text-emerald-800 dark:text-emerald-400 mb-6 flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </span>
+                        ข้อดีเด่นชัด (Pros)
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle text-[7px] text-emerald-500 mt-2"></i>
+                            <div>
+                                <strong class="text-slate-900 dark:text-white block font-semibold">ไม่ต้องติดตั้งเพื่อเริ่มใช้</strong>
+                                <span class="text-slate-600 dark:text-slate-400 text-sm">เปิด URL ปุ๊บทำงานได้เลยทันที ไม่เปลืองพื้นที่เครื่อง</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle text-[7px] text-emerald-500 mt-2"></i>
+                            <div>
+                                <strong class="text-slate-900 dark:text-white block font-semibold">เข้ากันได้กับทุกระบบ (Cross-platform)</strong>
+                                <span class="text-slate-600 dark:text-slate-400 text-sm">เปิดรันได้ทั้งบนคอมพีซี สมาร์ทโฟน หรือสมาร์ททีวี หากมีบราวเซอร์</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle text-[7px] text-emerald-500 mt-2"></i>
+                            <div>
+                                <strong class="text-slate-900 dark:text-white block font-semibold">การอัปเดตรวดเดียวจบ</strong>
+                                <span class="text-slate-600 dark:text-slate-400 text-sm">ปรับปรุงระบบใหม่ฝั่งเซิร์ฟเวอร์เดียว ผู้ใช้งานทุกคนจะได้รับเวอร์ชันใหม่ล่าสุดโดยออโต้</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle text-[7px] text-emerald-500 mt-2"></i>
+                            <div>
+                                <strong class="text-slate-900 dark:text-white block font-semibold">ประหยัดทุนด้านการพัฒนา</strong>
+                                <span class="text-slate-600 dark:text-slate-400 text-sm">นักพัฒนาเขียนโปรแกรมและดูแลฐานโค้ดหลักพูลเดียว โดยไม่ต้องแยกทำ Android และ iOS</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Cons Card -->
+                <div class="bg-rose-50/40 dark:bg-slate-900 p-8 rounded-2xl border border-rose-500/10 dark:border-rose-500/20 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-rose-500/5 rounded-full blur-xl"></div>
+                    <h3 class="text-xl font-bold text-rose-800 dark:text-rose-400 mb-6 flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-full bg-rose-100 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                        </span>
+                        ข้อจำกัดพึงพิจารณา (Cons)
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle text-[7px] text-rose-500 mt-2"></i>
+                            <div>
+                                <strong class="text-slate-900 dark:text-white block font-semibold">จำเป็นต้องใช้อินเทอร์เน็ตในการทำงาน</strong>
+                                <span class="text-slate-600 dark:text-slate-400 text-sm">ขาดการเชื่อมต่ออินเทอร์เน็ตอาจทำให้รันโปรแกรม ดึงข้อมูลไม่ได้เลย (ยกเว้นสถาปัตยกรรม PWA บางส่วน)</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle text-[7px] text-rose-500 mt-2"></i>
+                            <div>
+                                <strong class="text-slate-900 dark:text-white block font-semibold">ความสามารถในการรีดพลังฮาร์ดแวร์ต่ำกว่า</strong>
+                                <span class="text-slate-600 dark:text-slate-400 text-sm">เนื่องจากมีตัวบราวเซอร์กั้น การตอบสนองเกม 3D ซับซ้อนอาจสู้โปรแกรมติดตั้งตรงรุ่น (Native App) ไม่ได้</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-circle text-[7px] text-rose-500 mt-2"></i>
+                            <div>
+                                <strong class="text-slate-900 dark:text-white block font-semibold">ข้อจำกัดของระบบ API อุปกรณ์</strong>
+                                <span class="text-slate-600 dark:text-slate-400 text-sm">ฟังก์ชันลึกๆ ของเครื่อง เช่น รายชื่อผู้ติดต่อ เซนเซอร์ชิปเซต กล้องบลูทูธบางชนิด อาจโดนความปลอดภัยบราวเซอร์จำกัดการเข้าถึง</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Modal Backdrop -->
+    <div id="contact-modal" class="fixed inset-0 bg-slate-900/60 dark:bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <!-- Modal Card -->
+        <div class="bg-white dark:bg-dark-900 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 dark:border-slate-800 transform scale-95 transition-all duration-300" id="contact-modal-card">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                <div class="flex items-center gap-2 text-primary-600 dark:text-primary-400 font-bold text-lg">
+                    <i class="fa-solid fa-address-card"></i>
+                    <span>ช่องทางการติดต่อผู้จัดทำ</span>
+                </div>
+                <button onclick="closeContactModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors w-8 h-8 rounded-full flex items-center justify-center hover:bg-slate-100 dark:hover:bg-slate-800">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 space-y-5">
+                <!-- Developer Profile Info -->
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 p-5 bg-gradient-to-br from-primary-50 to-indigo-50 dark:from-slate-800 dark:to-slate-900 rounded-2xl border border-primary-100/50 dark:border-slate-700 shadow-sm">
+                    <!-- Profile Image (Fetched from Google Drive) -->
+                    <div class="w-28 h-28 shrink-0 rounded-2xl overflow-hidden border-4 border-white dark:border-slate-800 shadow-md relative group">
+                        <img src="https://lh3.googleusercontent.com/d/1zMtznWb--aAu8jR0fbNiGSacG_nn1XK7" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/400x400/0ea5e9/ffffff?text=No+Photo';" 
+                             alt="รูปโปรไฟล์นักศึกษา" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300">
+                    </div>
+                    <!-- Personal Details -->
+                    <div class="space-y-3 text-center sm:text-left w-full">
+                        <div class="inline-block px-3 py-1 bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-bold rounded-full mb-1">
+                            Student Profile
+                        </div>
+                        <div class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
+                            <p class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
+                                <span class="font-bold text-slate-900 dark:text-white min-w-[100px]"><i class="fa-solid fa-id-badge w-4 text-primary-500 mr-1.5"></i> รหัสนักศึกษา:</span> 
+                                <span class="font-medium bg-white dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">674295040</span>
+                            </p>
+                            <p class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                                <span class="font-bold text-slate-900 dark:text-white min-w-[100px]"><i class="fa-solid fa-building-columns w-4 text-primary-500 mr-1.5"></i> คณะ:</span> 
+                                <span>วิทยาศาสตร์และเทคโนโลยี</span>
+                            </p>
+                            <p class="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-2">
+                                <span class="font-bold text-slate-900 dark:text-white min-w-[100px]"><i class="fa-solid fa-laptop-code w-4 text-primary-500 mr-1.5"></i> สาขา:</span> 
+                                <span>เทคโนโลยีสารสนเทศ</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Email Contact Card -->
+                <a href="mailto:674295040@parichat.skru.ac.th" class="flex items-center gap-4 p-4 bg-white dark:bg-dark-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-primary-500/50 dark:hover:border-primary-500/50 hover:shadow-md transition-all group">
+                    <div class="w-12 h-12 bg-red-50 dark:bg-red-950/30 text-red-500 dark:text-red-400 rounded-xl flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block mb-0.5 uppercase tracking-wider">ติดต่อผ่านอีเมล</span>
+                        <span class="text-sm sm:text-base font-bold text-slate-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 truncate block transition-colors">674295040@parichat.skru.ac.th</span>
+                    </div>
+                    <i class="fa-solid fa-arrow-right ml-auto text-slate-300 dark:text-slate-600 group-hover:text-primary-500 transition-colors -translate-x-2 group-hover:translate-x-0"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom JavaScript For All Dynamic Controls -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Theme Setup on init
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+
+            // Dark Mode toggles
+            const toggleThemeBtn = document.getElementById('theme-toggle');
+            const toggleThemeMobileBtn = document.getElementById('theme-toggle-mobile');
+
+            function toggleTheme() {
+                if (document.documentElement.classList.contains('dark')) {
+                    document.documentElement.classList.remove('dark');
+                    localStorage.theme = 'light';
+                } else {
+                    document.documentElement.classList.add('dark');
+                    localStorage.theme = 'dark';
+                }
+            }
+
+            if (toggleThemeBtn) toggleThemeBtn.addEventListener('click', toggleTheme);
+            if (toggleThemeMobileBtn) toggleThemeMobileBtn.addEventListener('click', toggleTheme);
+
+            // Mobile Menu Open/Close
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            btn.addEventListener('click', () => {
+                menu.classList.toggle('hidden');
+                if (menu.classList.contains('hidden')) {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                } else {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                }
+            });
+
+            // Auto Close mobile menu
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.add('hidden');
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                });
+            });
+        });
+
+        // ----------------- CONTACT MODAL LOGIC -----------------
+        function openContactModal() {
+            const modal = document.getElementById('contact-modal');
+            const card = document.getElementById('contact-modal-card');
+            
+            // Show modal backdrop
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            // Animate card scale
+            card.classList.remove('scale-95');
+            card.classList.add('scale-100');
+
+            // Reset form inside modal
+            document.getElementById('contact-form').classList.remove('hidden');
+            document.getElementById('contact-success-box').classList.add('hidden');
+            document.getElementById('contact-form').reset();
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contact-modal');
+            const card = document.getElementById('contact-modal-card');
+            
+            // Hide modal backdrop
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            // Animate card back to scale 95
+            card.classList.remove('scale-100');
+            card.classList.add('scale-95');
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('contact-name').value;
+            const message = document.getElementById('contact-message').value;
+
+            // Hide form and show beautiful embedded success feedback
+            document.getElementById('contact-form').classList.add('hidden');
+            const successBox = document.getElementById('contact-success-box');
+            successBox.classList.remove('hidden');
+
+            // Log event in the simulated network log for interactive immersion!
+            logConsole(`[ติดต่อผู้พัฒนา] คุณ ${name} ส่งข้อมูลติดต่อสำเร็จ! หัวข้อการวิจารณ์: "${message.substring(0, 30)}..."`, 'success');
+
+            // Auto-close modal after a delay
+            setTimeout(() => {
+                closeContactModal();
+            }, 3000);
+        }
+
+        // ----------------- SIMULATION LOGIC -----------------
+        let isSimulating = false;
+
+        function logConsole(message, type = 'info') {
+            const consoleBox = document.getElementById('console-log');
+            const colors = {
+                info: 'text-slate-400',
+                success: 'text-green-400',
+                warning: 'text-amber-400',
+                error: 'text-red-400',
+                process: 'text-blue-400'
+            };
+            const timeStr = new Date().toLocaleTimeString();
+            consoleBox.innerHTML += `<p class="${colors[type]}">[${timeStr}] ${message}</p>`;
+            consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+
+        function triggerSimulation(mode) {
+            if (isSimulating) {
+                logConsole('ขออภัย! ระบบกำลังประมวลผลเซกเมนต์ก่อนหน้านี้อยู่ กรุณารอสักครู่...', 'warning');
+                return;
+            }
+
+            isSimulating = true;
+            const client = document.getElementById('sim-client');
+            const server = document.getElementById('sim-server');
+            const db = document.getElementById('sim-db');
+            
+            const clientStatus = document.getElementById('client-status');
+            const serverStatus = document.getElementById('server-status');
+            const dbStatus = document.getElementById('db-status');
+
+            const pToServer = document.getElementById('packet-to-server');
+            const pToClient = document.getElementById('packet-to-client');
+
+            logConsole(`เริ่มต้นทดสอบด้วยโหมด: ${mode === 'get' ? 'GET Request (ดึงข้อมูล)' : 'POST Request (บันทึกข้อมูล)'}`, 'process');
+
+            // Phase 1: Client sends Request
+            client.classList.add('scale-105', 'border-primary-500', 'shadow-primary-500/10');
+            clientStatus.innerText = 'กำลังส่ง Request...';
+            clientStatus.className = 'inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-primary-100 text-primary-700 dark:bg-primary-950 dark:text-primary-300 rounded-full font-medium';
+            
+            pToServer.classList.remove('hidden');
+            pToServer.classList.add('packet-right');
+
+            logConsole('ส่ง HTTP Header และ payload ปลายทางเซิร์ฟเวอร์...', 'info');
+
+            setTimeout(() => {
+                // Phase 2: Server Receives and processes
+                pToServer.classList.add('hidden');
+                pToServer.classList.remove('packet-right');
+
+                client.classList.remove('scale-105', 'border-primary-500', 'shadow-primary-500/10');
+                clientStatus.innerText = 'รอกลุ่มข้อมูลกลับมา...';
+                clientStatus.className = 'inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-yellow-100 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-300 rounded-full font-medium';
+
+                server.classList.add('scale-105', 'border-indigo-500', 'shadow-indigo-500/10');
+                serverStatus.innerText = 'กำลังประมวลผล...';
+                serverStatus.className = 'inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 rounded-full font-medium';
+
+                logConsole('เซิร์ฟเวอร์ยอมรับการเชื่อมต่อ API สำเร็จ กำลังทำงานวิเคราะห์ตรรกะ...', 'info');
+
+                setTimeout(() => {
+                    // Phase 3: DB Access
+                    server.classList.remove('scale-105', 'border-indigo-500', 'shadow-indigo-500/10');
+                    serverStatus.innerText = 'ประมวลผลเรียบร้อย';
+                    serverStatus.className = 'inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300 rounded-full font-medium';
+
+                    db.classList.add('scale-105', 'border-amber-500', 'shadow-amber-500/10');
+                    dbStatus.innerText = mode === 'get' ? 'กำลังอ่านคิวรี...' : 'กำลังเขียนฐานข้อมูล...';
+                    dbStatus.className = 'inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300 rounded-full font-medium';
+
+                    logConsole(mode === 'get' ? 'ทำการคิวรี SELECT ข้อมูลที่ต้องการ...' : 'ทำการอัปเดต INSERT แฟ้มข้อมูลชุดใหม่...', 'process');
+
+                    setTimeout(() => {
+                        // DB Finished
+                        db.classList.remove('scale-105', 'border-amber-500', 'shadow-amber-500/10');
+                        dbStatus.innerText = 'สำรองข้อมูลสำเร็จ';
+                        dbStatus.className = 'inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300 rounded-full font-medium';
+
+                        // Phase 4: Server sends back Response
+                        pToClient.classList.remove('hidden');
+                        pToClient.classList.add('packet-left');
+                        logConsole('ส่งกลับแพ็กเกจข้อมูลตอบกลับ HTTP Status: 200 OK สู่บราวเซอร์ผู้ใช้...', 'success');
+
+                        setTimeout(() => {
+                            pToClient.classList.add('hidden');
+                            pToClient.classList.remove('packet-left');
+
+                            clientStatus.innerText = 'เรนเดอร์หน้าจอสำเร็จ!';
+                            clientStatus.className = 'inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 rounded-full font-medium';
+
+                            logConsole(`[สิ้นสุดกระบวนการ] หน้าเว็บบราวเซอร์ได้รับสิทธิ์ข้อมูลและแสดงผล HTML/JSON สำเร็จ! (${mode === 'get' ? 'รับออบเจ็กต์ข้อมูลครบ' : 'อัปเดตหน้า UI ใหม่แล้ว'})`, 'success');
+                            
+                            // Reset statuses
+                            setTimeout(() => {
+                                clientStatus.innerText = 'สแตนด์บาย';
+                                clientStatus.className = 'inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded-full font-medium text-slate-600 dark:text-slate-400';
+                                serverStatus.innerText = 'ว่างงาน';
+                                serverStatus.className = 'inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded-full font-medium text-slate-600 dark:text-slate-400';
+                                dbStatus.innerText = 'สแตนด์บาย';
+                                dbStatus.className = 'inline-block mt-3 text-[11px] px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 rounded-full font-medium text-slate-600 dark:text-slate-400';
+                                isSimulating = false;
+                            }, 3000);
+
+                        }, 1500);
+
+                    }, 1200);
+
+                }, 1200);
+
+            }, 1500);
+        }
+
+        // ----------------- TAB SWITCHER LOGIC -----------------
+        function switchTab(tabId) {
+            // Hide all contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.add('hidden'));
+
+            // Show current active content
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Reset all buttons style
+            const buttons = [
+                { id: 'tab-btn-frontend', tab: 'frontend' },
+                { id: 'tab-btn-backend', tab: 'backend' },
+                { id: 'tab-btn-database', tab: 'database' }
+            ];
+
+            buttons.forEach(item => {
+                const btn = document.getElementById(item.id);
+                if (item.tab === tabId) {
+                    btn.className = "flex-1 py-2.5 px-4 font-semibold text-sm rounded-lg transition-all bg-white dark:bg-slate-800 text-primary-600 dark:text-white shadow";
+                } else {
+                    btn.className = "flex-1 py-2.5 px-4 font-semibold text-sm rounded-lg transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white";
+                }
+            });
+        }
+    </script>
+</body>
+</html>
